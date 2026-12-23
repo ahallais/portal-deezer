@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>DeezPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <main id="login" class="center" hidden>
+    <div class="panel">
+      <h1>DeezPortal</h1>
+      <p class="muted">An unofficial player for your Deezer account.</p>
+      <p id="login-error" class="error" hidden></p>
+      <button class="primary" id="login-web" hidden>Sign in with Deezer</button>
+      <form id="arl-form">
+        <label>Or paste your arl <input id="arl" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <button type="submit">Use this arl</button>
+      </form>
+      <button class="link" id="login-file">Import the .arl file from the Download folder</button>
+      <p class="muted small">Your password is typed on Deezer's own page and never seen by this app. Only the
+        session key ("arl") is kept, on this device, and sent to Deezer alone. No analytics, no ads; the trackers of
+        Deezer's sign-in page are blocked.</p>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <nav id="tabs">
+      <div class="brand">DeezPortal</div>
+      <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+      <button data-tab="favorites"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7-10 13z"/></svg><span>Favorites</span></button>
+      <button data-tab="library"><svg viewBox="0 0 24 24"><path d="M4 3h3v18H4zM9 3h3v18H9zM14.5 4.5l3-1 5 16.5-3 1z"/></svg><span>Library</span></button>
+      <button data-tab="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 2.1-2.1-5.4-5.4A8 8 0 0 0 10 2zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg><span>Search</span></button>
+      <div class="spacer"></div>
+      <button data-tab="account" id="tab-account"><span class="avatar" id="nav-avatar"></span><span id="nav-name">Account</span></button>
+    </nav>
+
+    <main id="main">
+      <div id="page" class="scroll"></div>
+    </main>
+
+    <!-- Player bar -->
+    <footer id="bar" hidden>
+      <button id="bar-open" class="bar-track">
+        <img id="bar-cover" alt="">
+        <span class="bar-text"><b id="bar-title"></b><span id="bar-artist" class="muted"></span></span>
+      </button>
+      <div class="bar-mid">
+        <div class="controls">
+          <button class="icon" id="bar-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+          <button class="icon play" id="bar-play" aria-label="Play or pause"></button>
+          <button class="icon" id="bar-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8-11 8z"/></svg></button>
+        </div>
+        <div class="seek">
+          <span id="bar-pos" class="time">0:00</span>
+          <input id="bar-seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+          <span id="bar-dur" class="time">0:00</span>
+        </div>
+      </div>
+      <div class="bar-end">
+        <button class="icon heart" id="bar-heart" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7-10 13z"/></svg></button>
+        <button class="icon" id="bar-queue" aria-label="Now playing and queue"><svg viewBox="0 0 24 24"><path d="M3 5h13v2.5H3zM3 10.75h13v2.5H3zM3 16.5h9V19H3zM18 10v9.5L23 16z"/></svg></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Now playing -->
+  <section id="now" hidden>
+    <header>
+      <button id="now-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg> Close</button>
+      <div class="spacer"></div>
+      <span id="now-format" class="badge"></span>
+    </header>
+    <div class="now-body">
+      <div class="now-left">
+        <img id="now-cover" alt="">
+        <h1 id="now-title"></h1>
+        <p class="now-sub"><button class="link" id="now-artist"></button> · <button class="link" id="now-album"></button></p>
+        <div class="seek big">
+          <span id="now-pos" class="time">0:00</span>
+          <input id="now-seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+          <span id="now-dur" class="time">0:00</span>
+        </div>
+        <div class="controls big">
+          <button class="icon toggle" id="now-shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6L17 6h4M18.5 3.5L21 6l-2.5 2.5M18.5 15.5L21 18l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button class="icon" id="now-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+          <button class="icon play" id="now-play" aria-label="Play or pause"></button>
+          <button class="icon" id="now-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8-11 8z"/></svg></button>
+          <button class="icon toggle" id="now-repeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h11v4M17 17H6v-4M15 4l3 3-3 3M9 20l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2"/></svg><i id="now-repeat-one" hidden>1</i></button>
+          <button class="icon heart" id="now-heart" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7-10 13z"/></svg></button>
+        </div>
+      </div>
+      <div class="now-right">
+        <div class="row"><h2 id="queue-title">Up next</h2><div class="spacer"></div><button id="queue-clear">Clear</button></div>
+        <div id="queue" class="scroll"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track menu -->
+  <div id="sheet" class="modal" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head"><img id="sheet-cover" alt=""><span class="bar-text"><b id="sheet-title"></b><span id="sheet-artist" class="muted"></span></span></div>
+      <div id="sheet-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <audio id="audio" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
